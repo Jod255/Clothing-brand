@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* Palette from the brand deck ("01 — Warm Luxury"). */
+@theme {
+  --color-cream: #eae6df;
+  --color-cream-deep: #dfd9cf;
+  --color-charcoal: #292929;
+  --color-stone: #625d56;
+  --color-white: #ffffff;
+  --color-moss: #4f5a46;
+  --color-line: rgb(41 41 41 / 0.14);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --tracking-brand: 0.24em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+}
+
+::selection {
+  background: var(--color-charcoal);
+  color: var(--color-cream);
+}
+
+/* Native <dialog> overlays: keep the page from scrolling behind them. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
