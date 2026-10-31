@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Your SEIRI &amp; SEITON sign-in link</title>
+  </head>
+  <body style="margin:0; padding:0; background-color:#EAE6DF;">
+    <div style="display:none; max-height:0; overflow:hidden;">Your one-time link to sign in. It expires in 1 hour.</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#EAE6DF;">
+      <tr>
+        <td align="center" style="padding:48px 16px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;">
+            <tr>
+              <td align="center" style="padding-bottom:32px; font-family:Arial, Helvetica, sans-serif; font-size:15px; font-weight:800; letter-spacing:6px; color:#292929;">
+                SEIRI &amp; SEITON
+              </td>
+            </tr>
+            <tr>
+              <td style="background-color:#FFFFFF; padding:44px 36px; border:1px solid #DFD9CF;">
+                <h1 style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:24px; line-height:1.15; font-weight:800; letter-spacing:0.5px; text-transform:uppercase; color:#292929;">
+                  Sign in to your account
+                </h1>
+                <p style="margin:0 0 28px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.6; color:#625D56;">
+                  Use the button below to sign in. No password needed.
+                </p>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td style="background-color:#292929;">
+                      <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/account"
+                         style="display:inline-block; padding:16px 36px; font-family:Arial, Helvetica, sans-serif; font-size:12px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; text-decoration:none; color:#EAE6DF;">
+                        Sign in
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+                <p style="margin:28px 0 0; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:1.6; color:#625D56;">
+                  This link expires in 1 hour and works once. If you didn't ask to sign in, you can ignore this email.
+                </p>
+                <p style="margin:20px 0 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:1.6; color:#625D56; word-break:break-all;">
+                  Button not working? Paste this into your browser:<br />
+                  <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/account" style="color:#292929;">{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email&amp;next=/account</a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding-top:28px; font-family:Arial, Helvetica, sans-serif; font-size:11px; line-height:1.8; letter-spacing:2px; text-transform:uppercase; color:#625D56;">
+                整理 · 整頓<br />
+                Quiet design. Heavyweight form.<br />
+                <a href="{{ .SiteURL }}" style="color:#625D56; text-decoration:underline;">seiriandseiton.co.uk</a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

@@ -51,6 +51,15 @@ Everything is configured with environment variables, so it runs on whoever's acc
    One-off data changes already applied to the live project are kept in `supabase/updates/` for reference.
 3. Authentication → URL Configuration: set **Site URL** to the live domain and add `https://<domain>/auth/callback` (and `http://localhost:3000/auth/callback` for development) to **Redirect URLs**.
 4. Project Settings → API Keys: copy the URL, publishable key and secret key into the env vars.
+5. Authentication → Emails → SMTP Settings: host `smtp.resend.com`, port `465`, username `resend`, password = a Resend API key with Sending access, sender `no-reply@seiriandseiton.co.uk`.
+6. Authentication → Emails → Templates: paste in the branded templates from `supabase/templates/`:
+
+   | Template | File | Subject |
+   | --- | --- | --- |
+   | Magic Link | `magic-link.html` | `Your SEIRI & SEITON sign-in link` |
+   | Confirm signup | `confirm-signup.html` | `Confirm your SEIRI & SEITON account` |
+
+   Their links go to `/auth/confirm`, which verifies the token on the server, so a link works even when opened in a different browser or email app from the one that requested it.
 
 ### 2. Stripe
 1. Copy the secret key (`sk_test_…` while testing) into `STRIPE_SECRET_KEY`.
