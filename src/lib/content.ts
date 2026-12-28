@@ -124,6 +124,10 @@ export const INFO_PAGES: Record<string, InfoPage> = {
         body: `${SITE.name}, ${SITE.address}. Please email us first and include your order number in the parcel.`,
       },
       {
+        heading: "Return postage",
+        body: "You arrange and pay for the postage when you send an item back. If it's faulty, damaged or not as described, we cover the cost. We recommend a tracked service and keeping your proof of postage.",
+      },
+      {
         heading: "Condition",
         body: "Items should be unworn, unwashed and in their original condition, with all original tags attached, unless the item is faulty.",
       },
@@ -186,7 +190,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
       },
       {
         heading: "Your right to cancel",
-        body: `You can cancel for any reason up to ${RETURNS_DAYS} days after the day you receive your order. Email ${SITE.contactEmail} with your name, order number and a clear statement that you want to cancel. Then send the item back within 14 days of telling us, to ${SITE.address}.`,
+        body: `You can cancel for any reason up to ${RETURNS_DAYS} days after the day you receive your order. Email ${SITE.contactEmail} with your name, order number and a clear statement that you want to cancel. Then send the item back within 14 days of telling us, to ${SITE.address}. You arrange and pay for the return postage, unless the item is faulty or not as described.`,
       },
       {
         heading: "Refunds after cancelling",
@@ -194,7 +198,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
       },
       {
         heading: "Faulty items",
-        body: "Items must be as described, fit for purpose and of satisfactory quality. If yours isn't, you can reject it for a full refund within 30 days of receiving it. After that, you may be entitled to a repair, a replacement or a refund. We cover the return postage for faulty items.",
+        body: "Items must be as described, fit for purpose and of satisfactory quality. If yours isn't, you can reject it for a full refund within 30 days of receiving it. After that, you may be entitled to a repair, a replacement or a refund. We cover the return postage for items that are faulty or not as described.",
       },
       {
         heading: "Product images",
