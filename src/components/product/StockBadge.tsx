@@ -18,6 +18,7 @@ function badgeFor(availability: Availability): { label: string; style: keyof typ
     case "sold_out":
       return { label: "Sold out", style: "muted" };
     case "available":
+      if (availability.badge === "preorder") return { label: "Pre order", style: "dark" };
       if (availability.badge === "restocked") return { label: "Restocked", style: "moss" };
       if (availability.badge === "low_stock") return { label: "Low stock", style: "outline" };
       return null;

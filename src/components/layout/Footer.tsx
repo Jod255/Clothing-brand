@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/lib/config";
+import { GUIDES } from "@/lib/guides";
 import { NewsletterForm } from "../marketing/NewsletterForm";
 import type { NavCategory } from "./nav";
 import { Wordmark } from "./Wordmark";
@@ -26,10 +27,14 @@ const columns = (categories: NavCategory[]) => [
     title: "Brand",
     links: [
       { href: "/#about", label: "About" },
-      { href: "/#faq", label: "FAQ" },
+      { href: "/#faq", label: "FAQs" },
       { href: "/info/terms", label: "Terms & conditions" },
       { href: "/info/privacy", label: "Privacy policy" },
     ],
+  },
+  {
+    title: "Guides",
+    links: GUIDES.map((g) => ({ href: `/guides/${g.slug}`, label: g.navLabel })),
   },
 ];
 
@@ -48,9 +53,18 @@ export function Footer({ categories }: { categories: NavCategory[] }) {
             {SITE.tagline} Sign up for drop alerts and 10% off your first order.
           </p>
           <NewsletterForm />
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream/70">
+            {SITE.socials.map((s) => (
+              <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noreferrer" className="hover:text-white">
+                  {s.label} <span className="text-cream/50">{s.handle}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
           {columns(categories).map((col) => (
             <div key={col.title}>
               <h2 className={HEADING}>{col.title}</h2>
@@ -73,13 +87,6 @@ export function Footer({ categories }: { categories: NavCategory[] }) {
                   {SITE.contactEmail}
                 </a>
               </li>
-              {SITE.socials.map((s) => (
-                <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noreferrer" className="hover:text-white">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
             </ul>
           </div>
         </div>
@@ -88,7 +95,7 @@ export function Footer({ categories }: { categories: NavCategory[] }) {
       <div className="border-t border-cream/15">
         <div className="mx-auto flex max-w-[1600px] flex-col gap-4 px-4 py-6 text-xs text-cream/60 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            © {new Date().getFullYear()} {SITE.name} · United Kingdom · GBP £
+            © {new Date().getFullYear()} {SITE.name} · United Kingdom
           </p>
           <ul className="flex flex-wrap gap-2" aria-label="Accepted payment methods">
             {PAYMENT_METHODS.map((m) => (

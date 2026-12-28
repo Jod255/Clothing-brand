@@ -20,7 +20,7 @@ interface AccordionItemProps {
   children: React.ReactNode;
   defaultOpen?: boolean;
   variant?: keyof typeof VARIANTS;
-  headingLevel?: 2 | 3;
+  headingLevel?: 2 | 3 | 4;
 }
 
 /**
@@ -37,7 +37,7 @@ export function AccordionItem({
   const [open, setOpen] = useState(defaultOpen);
   const id = useId();
   const styles = VARIANTS[variant];
-  const Heading = headingLevel === 2 ? "h2" : "h3";
+  const Heading = `h${headingLevel}` as const;
 
   return (
     <div>

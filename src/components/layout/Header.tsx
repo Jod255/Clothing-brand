@@ -14,6 +14,7 @@ export function Header({ categories }: { categories: NavCategory[] }) {
   const count = useCart((s) => cartCount(s.items));
   const setCartOpen = useUI((s) => s.setCartOpen);
   const setMenuOpen = useUI((s) => s.setMenuOpen);
+  const setSearchOpen = useUI((s) => s.setSearchOpen);
   const setPrivateAccessOpen = useUI((s) => s.setPrivateAccessOpen);
 
   return (
@@ -40,7 +41,7 @@ export function Header({ categories }: { categories: NavCategory[] }) {
               ))}
             <li>
               <button type="button" onClick={() => setPrivateAccessOpen(true)} className={UTILITY}>
-                Private access
+                S&amp;S Club
               </button>
             </li>
           </ul>
@@ -51,14 +52,14 @@ export function Header({ categories }: { categories: NavCategory[] }) {
         </Link>
 
         <div className="flex items-center justify-end gap-5 sm:gap-6">
-          <span className={`${UTILITY} hidden cursor-default text-stone hover:text-stone sm:inline`}>
-            GBP £
-          </span>
+          <button type="button" onClick={() => setSearchOpen(true)} className={`${UTILITY} hidden sm:inline`}>
+            Search
+          </button>
           <Link href="/account" className={`${UTILITY} hidden sm:inline`}>
             Account
           </Link>
           <button type="button" onClick={() => setCartOpen(true)} className={UTILITY}>
-            Bag{count > 0 && <span className="tabular-nums"> ({count})</span>}
+            Basket{count > 0 && <span className="tabular-nums"> ({count})</span>}
           </button>
         </div>
       </div>

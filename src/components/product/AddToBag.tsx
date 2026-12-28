@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
-import { formatDropDateTime } from "@/lib/format";
+import { formatDispatch, formatDropDateTime } from "@/lib/format";
 import type { Availability } from "@/lib/stock";
 import type { Product } from "@/lib/types";
 import { useUI } from "@/lib/ui";
@@ -12,9 +12,11 @@ import { buttonClass } from "../ui/button";
 interface AddToBagProps {
   product: Product;
   availability: Availability;
+  /** Extra buttons shown under the main one. */
+  children?: React.ReactNode;
 }
 
-export function AddToBag({ product, availability }: AddToBagProps) {
+export function AddToBag({ product, availability, children }: AddToBagProps) {
   const add = useCart((s) => s.add);
   const setCartOpen = useUI((s) => s.setCartOpen);
   const setPrivateAccessOpen = useUI((s) => s.setPrivateAccessOpen);
@@ -38,6 +40,7 @@ export function AddToBag({ product, availability }: AddToBagProps) {
       pricePence: product.pricePence,
       image: product.images[0] ?? null,
       silhouette: product.silhouette,
+      preorder: product.preorder,
     });
     setCartOpen(true);
   }
@@ -87,7 +90,7 @@ export function AddToBag({ product, availability }: AddToBagProps) {
       <div className="mt-5 space-y-3">
         {purchasable ? (
           <button type="button" onClick={handleAdd} className={buttonClass("solid", "w-full")}>
-            Add to bag
+            Add to basket
           </button>
         ) : (
           <>
@@ -99,9 +102,13 @@ export function AddToBag({ product, availability }: AddToBagProps) {
               onClick={() => setPrivateAccessOpen(true)}
               className={buttonClass("outline", "w-full")}
             >
-              Get private access
+              Join S&amp;S Club
             </button>
           </>
+        )}
+        {children}
+        {purchasable && product.preorder && (
+          <p className="text-center text-xs text-stone">{formatDispatch(product.dispatchEstimate)}</p>
         )}
         {availability.kind === "upcoming_drop" && (
           <p className="text-center text-xs text-stone">

@@ -1,11 +1,9 @@
-"use client";
-
 import Link from "next/link";
-import { formatPrice } from "@/lib/format";
 import type { Availability } from "@/lib/stock";
 import type { Drop, Product } from "@/lib/types";
-import { useUI } from "@/lib/ui";
 import { Countdown } from "../drops/Countdown";
+import { AddToBag } from "../product/AddToBag";
+import { Price } from "../product/Price";
 import { ProductMedia } from "../product/ProductMedia";
 import { StockBadge } from "../product/StockBadge";
 import { buttonClass } from "../ui/button";
@@ -16,9 +14,14 @@ interface DropFeatureProps {
   drop: Drop | null;
 }
 
-/** Home section for a single-piece drop: one large product image beside the drop details and countdown. */
+function eyebrow(product: Product, availability: Availability) {
+  if (availability.kind === "sold_out") return "Sold out";
+  if (availability.kind !== "available") return "Coming soon";
+  return product.preorder ? "Pre order" : "Available now";
+}
+
+/** Home section for a single-piece drop: one large product image beside its details, price and size picker. */
 export function DropFeature({ product, availability, drop }: DropFeatureProps) {
-  const setPrivateAccessOpen = useUI((s) => s.setPrivateAccessOpen);
   const comingSoon = availability.kind === "coming_soon" || availability.kind === "upcoming_drop";
 
   return (
@@ -40,18 +43,17 @@ export function DropFeature({ product, availability, drop }: DropFeatureProps) {
 
       <div>
         <p className="font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-stone">
-          {drop ? "Coming soon" : "Available now"}
+          {eyebrow(product, availability)}
         </p>
         <h2 className="mt-3 font-display text-4xl font-extrabold uppercase leading-none sm:text-6xl">
-          {drop?.name ?? product.name}
+          Founders Collection
         </h2>
-        {drop && <p className="mt-5 max-w-md leading-relaxed text-stone">{drop.description}</p>}
+        <h3 className="mt-6 font-display text-xl font-bold uppercase tracking-[0.04em]">{product.name}</h3>
+        <p className="mt-1 text-sm text-stone">{product.colour}</p>
+        <p className="mt-4 max-w-md leading-relaxed text-stone">{product.description}</p>
 
-        <div className="mt-8 flex items-baseline justify-between gap-4 border-y border-line py-5">
-          <p className="font-display text-sm font-bold uppercase tracking-[0.06em]">
-            {product.name} <span className="font-normal text-stone">— {product.colour}</span>
-          </p>
-          <p className="font-display text-sm font-bold">{formatPrice(product.pricePence)}</p>
+        <div className="mt-8 border-y border-line py-6">
+          <Price product={product} />
         </div>
 
         {drop && (
@@ -61,15 +63,12 @@ export function DropFeature({ product, availability, drop }: DropFeatureProps) {
           </div>
         )}
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href={`/products/${product.slug}`} className={buttonClass("solid")}>
-            View the hoodie
-          </Link>
-          {comingSoon && (
-            <button type="button" onClick={() => setPrivateAccessOpen(true)} className={buttonClass("outline")}>
-              Get private access
-            </button>
-          )}
+        <div className="mt-8">
+          <AddToBag product={product} availability={availability}>
+            <Link href={`/products/${product.slug}`} className={buttonClass("outline", "w-full")}>
+              View hoodie
+            </Link>
+          </AddToBag>
         </div>
       </div>
     </div>

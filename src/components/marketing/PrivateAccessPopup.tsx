@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId } from "react";
-import { SITE } from "@/lib/config";
 import { useUI } from "@/lib/ui";
 import { Silhouette } from "../product/Silhouette";
 import { buttonClass } from "../ui/button";
@@ -31,7 +30,7 @@ function markSeen() {
   }
 }
 
-/** Khair-style "Private Access" popup: email sign-up for 10% off and early drop access. */
+/** Khair-style S&S Club popup: email sign-up for 10% off and early drop access. */
 export function PrivateAccessPopup() {
   const open = useUI((s) => s.privateAccessOpen);
   const setOpen = useUI((s) => s.setPrivateAccessOpen);
@@ -45,6 +44,8 @@ export function PrivateAccessPopup() {
   useEffect(() => {
     if (hasSeen() || NO_AUTO_OPEN.some((p) => pathname.startsWith(p))) return;
     const id = window.setTimeout(() => {
+      // Never cover an open basket, search or menu. It gets another chance on the next page.
+      if (document.querySelector("dialog[open]")) return;
       markSeen();
       setOpen(true);
     }, AUTO_OPEN_DELAY_MS);
@@ -63,7 +64,7 @@ export function PrivateAccessPopup() {
     >
       <div className="grid sm:grid-cols-2">
         <div className="relative hidden aspect-[4/5] items-center justify-center bg-stone p-10 sm:flex">
-          <Silhouette kind="hoodie"className="h-full w-full text-charcoal" />
+          <Silhouette kind="hoodie" className="h-full w-full text-charcoal" />
         </div>
 
         <div className="relative flex flex-col justify-center px-6 py-12 sm:px-10">
@@ -77,7 +78,7 @@ export function PrivateAccessPopup() {
           </button>
 
           <h2 id={titleId} className="text-center font-display text-2xl font-extrabold uppercase leading-tight">
-            Join {SITE.name} Private Access
+            Join S&amp;S Club
           </h2>
 
           {state.status === "success" ? (

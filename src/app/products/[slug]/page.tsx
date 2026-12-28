@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Countdown } from "@/components/drops/Countdown";
+import { JsonLd } from "@/components/layout/JsonLd";
 import { AddToBag } from "@/components/product/AddToBag";
+import { Price } from "@/components/product/Price";
 import { ProductMedia } from "@/components/product/ProductMedia";
 import { StockBadge } from "@/components/product/StockBadge";
 import { AccordionItem } from "@/components/ui/AccordionItem";
 import { getProduct, getProducts } from "@/lib/catalog";
-import { categoryLabel, SHIPPING } from "@/lib/config";
+import { categoryLabel, CURRENCY, SHIPPING, SITE } from "@/lib/config";
+import { getSiteUrl } from "@/lib/env";
 import { formatPrice } from "@/lib/format";
 import { getAvailability } from "@/lib/stock";
 
 export const revalidate = 30;
+
+// Old product URLs that may still be linked or indexed.
+const RENAMED: Record<string, string> = { "heavyweight-hoodie-charcoal": "blck-origin-hoodie" };
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -24,15 +30,20 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const product = await getProduct((await params).slug);
   if (!product) return {};
   return {
-    title: `${product.name} — ${product.colour}`,
+    title: `${product.name} in ${product.colour}`,
     description: product.description,
+    alternates: { canonical: `/products/${product.slug}` },
     openGraph: { images: product.images.slice(0, 1) },
   };
 }
 
 export default async function ProductPage({ params }: Params) {
-  const product = await getProduct((await params).slug);
-  if (!product) notFound();
+  const { slug } = await params;
+  const product = await getProduct(slug);
+  if (!product) {
+    if (RENAMED[slug]) permanentRedirect(`/products/${RENAMED[slug]}`);
+    notFound();
+  }
 
   const availability = getAvailability(product);
   const comingSoon = availability.kind === "coming_soon" || availability.kind === "upcoming_drop";
@@ -49,8 +60,34 @@ export default async function ProductPage({ params }: Params) {
     },
   ].filter((d) => d.body);
 
+  const url = `${getSiteUrl()}/products/${product.slug}`;
+  const schemaAvailability =
+    availability.kind === "sold_out" ? "OutOfStock" : product.preorder ? "PreOrder" : "InStock";
+
   return (
     <div className="mx-auto max-w-[1600px] px-4 py-10 sm:px-6">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: product.name,
+          description: product.description,
+          color: product.colour,
+          brand: { "@type": "Brand", name: SITE.name },
+          url,
+          ...(product.images.length > 0 && { image: product.images }),
+          // No offer until it can be bought.
+          ...(!comingSoon && {
+            offers: {
+              "@type": "Offer",
+              url,
+              price: (product.pricePence / 100).toFixed(2),
+              priceCurrency: CURRENCY.toUpperCase(),
+              availability: `https://schema.org/${schemaAvailability}`,
+            },
+          }),
+        }}
+      />
       <nav aria-label="Breadcrumb" className="mb-6 text-xs text-stone">
         <Link href="/shop" className="hover:text-charcoal">
           Shop
@@ -81,7 +118,9 @@ export default async function ProductPage({ params }: Params) {
             {product.name}
           </h1>
           <p className="mt-2 text-sm text-stone">{product.colour}</p>
-          <p className="mt-4 font-display text-lg font-bold">{formatPrice(product.pricePence)}</p>
+          <div className="mt-6">
+            <Price product={product} />
+          </div>
           <p className="mt-6 leading-relaxed text-stone">{product.description}</p>
 
           {availability.kind === "upcoming_drop" && (

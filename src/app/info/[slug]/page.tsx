@@ -10,8 +10,11 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const page = INFO_PAGES[(await params).slug];
-  return page ? { title: page.title } : {};
+  const { slug } = await params;
+  const page = INFO_PAGES[slug];
+  return page
+    ? { title: page.title, description: page.intro, alternates: { canonical: `/info/${slug}` } }
+    : {};
 }
 
 export default async function InfoPage({ params }: Params) {

@@ -1,10 +1,10 @@
-# SEIRI & SEITON — storefront
+# SEIRI & SEITON storefront
 
 Online store for SEIRI & SEITON ("Quiet design. Heavyweight form."). Built with Next.js (React + TypeScript) and Tailwind CSS. It uses Supabase for products, stock, accounts and sign-ups, Stripe Checkout for payments, and deploys to Vercel.
 
 Live site: https://seiriandseiton.co.uk
 
-The site launches in **coming-soon mode**. Drop 001 is a single piece, the Heavyweight Hoodie in charcoal. It shows as a black silhouette on cream with a "Coming soon" tag, and can't be bought until it's switched live. Menus only link to categories that have products, so new categories appear on their own as products are added.
+The store sells a single piece, the BLCK ORIGIN Hoodie in washed charcoal grey, on **paid pre-order** at £50 (£70 at full release). It shows as a black silhouette until photos are added. Menus only link to categories that have products, so new categories appear on their own as products are added.
 
 ## Run it locally
 
@@ -23,11 +23,14 @@ No keys are needed to see the site. Without Supabase it uses the sample products
 | Scroll-driven wordmark hero (scattered letters sort into line as you scroll) | `src/components/home/ScrollHero.tsx` |
 | Single-piece drop feature on the home page (switches to a grid when there are more products) | `src/components/home/DropFeature.tsx` |
 | Drop countdown (announcement bar, home, product page) | `src/components/drops/Countdown.tsx` |
-| Stock badges: Coming soon / Drops 4 Dec / Restocked / Low stock / Sold out | `src/lib/stock.ts`, `src/components/product/StockBadge.tsx` |
-| Private Access popup (email → 10% code) and footer sign-up | `src/components/marketing/`, `src/app/api/subscribe/route.ts` |
+| Stock badges: Pre order / Coming soon / Drops 4 Dec / Restocked / Low stock / Sold out | `src/lib/stock.ts`, `src/components/product/StockBadge.tsx` |
+| S&S Club popup (email → 10% code) and footer sign-up | `src/components/marketing/`, `src/app/api/subscribe/route.ts` |
 | Cart drawer, Stripe Checkout, order webhook | `src/components/cart/`, `src/app/api/checkout/`, `src/app/api/webhooks/stripe/` |
 | Customer accounts (email sign-in link, order history) | `src/app/account/`, `src/app/auth/` |
 | Brand story + FAQ (with FAQ structured data for search) | `src/components/home/`, copy in `src/lib/content.ts` |
+| Search (header, products + guides + help pages) | `src/components/layout/SearchDialog.tsx`, index built in `src/app/layout.tsx` |
+| Search-engine landing pages, sitemap and robots | `src/lib/guides.ts`, `src/app/guides/`, `src/app/sitemap.ts`, `src/app/robots.ts` |
+| January sale banner (hides itself after its end date) | `SALE_BANNER` in `src/lib/config.ts` |
 | Palette and fonts | `src/app/globals.css`, `src/app/layout.tsx` |
 
 `src/lib/stock.ts` decides whether a product can be bought. The badges, the product page and the checkout API all use it, so they always agree.
@@ -35,6 +38,8 @@ No keys are needed to see the site. Without Supabase it uses the sample products
 ## Managing products (Supabase dashboard → Table editor)
 
 - **Go live:** set a product's `status` from `coming_soon` to `live`.
+- **Pre-order:** set `preorder` to true (with `status` = `live`) and put the estimate in `dispatch_estimate`, for example `early February 2027`. Customers see it on the site and at checkout. Turn `preorder` off once stock ships.
+- **Introductory price:** `price_pence` is what customers pay and `full_price_pence` is the price it moves to at full release. Clear `full_price_pence` when the price goes up.
 - **Timed drop:** create a row in `drops` with `starts_at`, then set the product's `drop_id`. A product stays locked until that time even if it's `live`, and unlocks on its own when the countdown ends.
 - **Stock:** edit `stock` on each row in `variants` (one row per size). Sales lower it automatically.
 - **Restocked badge:** set `restocked_at` to now. The badge shows for 14 days.
@@ -47,8 +52,8 @@ Everything is configured with environment variables, so it runs on whoever's acc
 
 ### 1. Supabase
 1. Create a project (London region is closest to UK customers).
-2. In the SQL editor, run `supabase/migrations/0001_init.sql`, then `supabase/seed.sql` for the starter catalogue (the Drop 001 hoodie).
-   One-off data changes already applied to the live project are kept in `supabase/updates/` for reference.
+2. In the SQL editor, run `supabase/migrations/0001_init.sql` and `0002_preorder_pricing.sql`, then `supabase/seed.sql` for the starter catalogue (the Drop 001 hoodie).
+   One-off data changes for the live project are kept in `supabase/updates/`. Each file says whether it has been applied.
 3. Authentication → URL Configuration: set **Site URL** to the live domain and add `https://<domain>/auth/callback` (and `http://localhost:3000/auth/callback` for development) to **Redirect URLs**.
 4. Project Settings → API Keys: copy the URL, publishable key and secret key into the env vars.
 5. Authentication → Emails → SMTP Settings: host `smtp.resend.com`, port `465`, username `resend`, password = a Resend API key with Sending access, sender `no-reply@seiriandseiton.co.uk`.
@@ -73,8 +78,10 @@ Import the Git repo, add every variable from `.env.example` under Project → Se
 
 ## Before launch (open items)
 
+- **Dispatch date:** pre-orders are promised for early February 2027. If that slips, update `dispatch_estimate` and email everyone who has ordered.
 - **Logo:** the header uses a text wordmark (`src/components/layout/Wordmark.tsx`). Swap in the logo file when it exists.
-- **Placeholder content:** prices, fabric weights, specs, the shipping rate (`SHIPPING` in `src/lib/config.ts`), the contact email and social links, and the policy pages (`INFO_PAGES` in `src/lib/content.ts`). Search for `TODO`.
+- **Fabric description:** add it to the hoodie's `fabric` column. Until then the product page shows only the weight.
+- **Legal details:** the terms and privacy pages (`INFO_PAGES` in `src/lib/content.ts`) need the seller's legal name and postal address, and a review by the brand. Search for `TODO`.
 - **Overselling on drops:** stock is checked when checkout starts and taken off when payment succeeds. Two people can both pay for the last unit of a size. If drops are expected to sell out in seconds, add stock reservation (hold units while a checkout session is open).
 - **Discount code is shared:** everyone who signs up gets the same code. For one code per person, generate a single-use Stripe promotion code per sign-up in `src/app/api/subscribe/route.ts`.
 - **Email marketing:** sign-ups are stored in the `subscribers` table but not sent to an email tool. Connect Klaviyo or Mailchimp, or export the table as CSV.

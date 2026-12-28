@@ -7,7 +7,7 @@ export type Availability =
   | { kind: "coming_soon" }
   | { kind: "upcoming_drop"; startsAt: string }
   | { kind: "sold_out" }
-  | { kind: "available"; badge: "restocked" | "low_stock" | null };
+  | { kind: "available"; badge: "preorder" | "restocked" | "low_stock" | null };
 
 export function totalStock(product: Product) {
   return product.variants.reduce((sum, v) => sum + v.stock, 0);
@@ -25,6 +25,7 @@ export function getAvailability(product: Product, now: Date = new Date()): Avail
 
   const stock = totalStock(product);
   if (stock <= 0) return { kind: "sold_out" };
+  if (product.preorder) return { kind: "available", badge: "preorder" };
 
   if (product.restockedAt) {
     const ageMs = now.getTime() - new Date(product.restockedAt).getTime();

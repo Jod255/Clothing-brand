@@ -27,7 +27,12 @@ export function ProductCard({ product, priority }: { product: Product; priority?
           <h3 className="font-display text-xs font-bold uppercase tracking-[0.08em]">{product.name}</h3>
           <p className="mt-0.5 text-xs text-stone">{product.colour}</p>
         </div>
-        <p className="font-display text-xs font-bold">{formatPrice(product.pricePence)}</p>
+        <div className="text-right font-display">
+          <p className="text-sm font-bold">{formatPrice(product.pricePence)}</p>
+          {product.fullPricePence && product.fullPricePence > product.pricePence && (
+            <p className="mt-0.5 text-xs text-stone">{formatPrice(product.fullPricePence)} at full release</p>
+          )}
+        </div>
       </div>
     </Link>
   );

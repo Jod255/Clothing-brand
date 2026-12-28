@@ -31,6 +31,12 @@ export interface Product {
   category: Category;
   description: string;
   pricePence: number;
+  /** The price it moves to at full release. Null when there's no introductory saving. */
+  fullPricePence: number | null;
+  /** Sold before it ships. */
+  preorder: boolean;
+  /** Customer-facing dispatch estimate for a pre-order, e.g. "early February 2027". Null = to be confirmed. */
+  dispatchEstimate: string | null;
   gsm: number | null;
   fabric: string;
   fit: string;

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getVariantLines } from "@/lib/catalog";
 import { CURRENCY, MAX_CART_QUANTITY, SHIPPING } from "@/lib/config";
 import { getSiteUrl } from "@/lib/env";
+import { formatDispatch } from "@/lib/format";
 import { isPurchasable } from "@/lib/stock";
 import { getStripe } from "@/lib/stripe";
 import { getCurrentUser } from "@/lib/supabase/server";
@@ -31,7 +32,7 @@ export async function POST(request: Request) {
 
   const parsed = Body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
-    return NextResponse.json({ error: "Your bag couldn't be read. Refresh and try again." }, { status: 400 });
+    return NextResponse.json({ error: "Your basket couldn't be read. Refresh and try again." }, { status: 400 });
   }
 
   const quantities = new Map<string, number>();
@@ -44,7 +45,7 @@ export async function POST(request: Request) {
   for (const [variantId, quantity] of quantities) {
     const line = lines.get(variantId);
     if (!line) {
-      return NextResponse.json({ error: "An item in your bag no longer exists. Remove it and try again." }, { status: 409 });
+      return NextResponse.json({ error: "An item in your basket no longer exists. Remove it and try again." }, { status: 409 });
     }
     const label = `${line.product.name} (${line.variant.size})`;
     if (!isPurchasable(line.product)) {
@@ -74,8 +75,10 @@ export async function POST(request: Request) {
           currency: CURRENCY,
           unit_amount: product.pricePence,
           product_data: {
-            name: `${product.name} — ${product.colour}`,
-            description: `Size ${variant.size}`,
+            name: `${product.name}, ${product.colour}`,
+            description: [`Size ${variant.size}.`, product.preorder && formatDispatch(product.dispatchEstimate)]
+              .filter(Boolean)
+              .join(" "),
             images: product.images.filter((src) => src.startsWith("https://")).slice(0, 1),
             // Read back by the webhook to update stock and record the order.
             metadata: { variant_id: variant.id, product_name: product.name, size: variant.size },
@@ -89,7 +92,7 @@ export async function POST(request: Request) {
       {
         shipping_rate_data: {
           type: "fixed_amount",
-          display_name: shippingAmount === 0 ? `${SHIPPING.label} — free` : SHIPPING.label,
+          display_name: shippingAmount === 0 ? `${SHIPPING.label}, free` : SHIPPING.label,
           fixed_amount: { amount: shippingAmount, currency: CURRENCY },
         },
       },

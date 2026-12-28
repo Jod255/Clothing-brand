@@ -25,6 +25,10 @@ interface ProductRow {
   category: Category;
   description: string;
   price_pence: number;
+  // Added in migration 0002; missing until it has been run.
+  full_price_pence?: number | null;
+  preorder?: boolean;
+  dispatch_estimate?: string | null;
   gsm: number | null;
   fabric: string;
   fit: string;
@@ -59,6 +63,9 @@ function toProduct(row: ProductRow): Product {
     category: row.category,
     description: row.description,
     pricePence: row.price_pence,
+    fullPricePence: row.full_price_pence ?? null,
+    preorder: row.preorder ?? false,
+    dispatchEstimate: row.dispatch_estimate ?? null,
     gsm: row.gsm,
     fabric: row.fabric,
     fit: row.fit,
