@@ -117,7 +117,11 @@ export const INFO_PAGES: Record<string, InfoPage> = {
     sections: [
       {
         heading: "Start a return",
-        body: `Email ${SITE.contactEmail} with your order number within ${RETURNS_DAYS} days of delivery and we'll tell you how to send it back.`,
+        body: `Email ${SITE.contactEmail} with your order number within ${RETURNS_DAYS} days of delivery and we'll confirm the next steps.`,
+      },
+      {
+        heading: "Return address",
+        body: `${SITE.name}, ${SITE.address}. Please email us first and include your order number in the parcel.`,
       },
       {
         heading: "Condition",
@@ -151,17 +155,18 @@ export const INFO_PAGES: Record<string, InfoPage> = {
   contact: {
     title: "Contact",
     intro: "Questions about an order or the brand? Get in touch.",
-    sections: [{ heading: "Email", body: SITE.contactEmail }],
+    sections: [
+      { heading: "Email", body: SITE.contactEmail },
+      { heading: "Address", body: `${SITE.name}, ${SITE.address}` },
+    ],
   },
-  // TODO: add the seller's legal name, postal address and any company or VAT number to terms and privacy.
-  // UK law requires online shops to show who is selling and where they are based.
   terms: {
     title: "Terms & conditions",
     intro: `These terms apply when you buy from ${SITE.name}. Last updated 28 December 2026.`,
     sections: [
       {
         heading: "About us",
-        body: `This website is run by ${SITE.name}, based in the United Kingdom. You can reach us at ${SITE.contactEmail}.`,
+        body: `This website is run by ${SITE.legalName}, trading as ${SITE.name}. Our address is ${SITE.address}. You can email us at ${SITE.contactEmail}.`,
       },
       {
         heading: "Your order",
@@ -181,7 +186,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
       },
       {
         heading: "Your right to cancel",
-        body: `You can cancel for any reason up to ${RETURNS_DAYS} days after the day you receive your order. Email ${SITE.contactEmail} with your name, order number and a clear statement that you want to cancel. Then send the item back within 14 days of telling us.`,
+        body: `You can cancel for any reason up to ${RETURNS_DAYS} days after the day you receive your order. Email ${SITE.contactEmail} with your name, order number and a clear statement that you want to cancel. Then send the item back within 14 days of telling us, to ${SITE.address}.`,
       },
       {
         heading: "Refunds after cancelling",
@@ -215,7 +220,7 @@ export const INFO_PAGES: Record<string, InfoPage> = {
     sections: [
       {
         heading: "Who we are",
-        body: `${SITE.name} is responsible for the personal information collected through this website. For anything to do with your data, email ${SITE.contactEmail}.`,
+        body: `${SITE.legalName}, trading as ${SITE.name}, is responsible for the personal information collected through this website. For anything to do with your data, email ${SITE.contactEmail} or write to ${SITE.address}.`,
       },
       {
         heading: "What we collect",

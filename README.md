@@ -81,7 +81,7 @@ Import the Git repo, add every variable from `.env.example` under Project → Se
 - **Dispatch date:** pre-orders are promised for early February 2027. If that slips, update `dispatch_estimate` and email everyone who has ordered.
 - **Logo:** the header uses a text wordmark (`src/components/layout/Wordmark.tsx`). Swap in the logo file when it exists.
 - **Fabric description:** add it to the hoodie's `fabric` column. Until then the product page shows only the weight.
-- **Legal details:** the terms and privacy pages (`INFO_PAGES` in `src/lib/content.ts`) need the seller's legal name and postal address, and a review by the brand. Search for `TODO`.
+- **Legal details:** the terms and privacy pages (`INFO_PAGES` in `src/lib/content.ts`) need a review by the brand. The seller's name, address and email are in `SITE` in `src/lib/config.ts`. Search for `TODO`.
 - **Overselling on drops:** stock is checked when checkout starts and taken off when payment succeeds. Two people can both pay for the last unit of a size. If drops are expected to sell out in seconds, add stock reservation (hold units while a checkout session is open).
 - **Discount code is shared:** everyone who signs up gets the same code. For one code per person, generate a single-use Stripe promotion code per sign-up in `src/app/api/subscribe/route.ts`.
 - **Email marketing:** sign-ups are stored in the `subscribers` table but not sent to an email tool. Connect Klaviyo or Mailchimp, or export the table as CSV.
