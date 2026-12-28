@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useCart } from "@/lib/cart";
 
-/** Empties the bag after a successful checkout. Rehydrates first so the stored cart is actually cleared. */
+/** Empties the basket after a successful checkout. Rehydrates first so the stored cart is actually cleared. */
 export function ClearCart() {
   useEffect(() => {
     void Promise.resolve(useCart.persist.rehydrate()).then(() => useCart.getState().clear());

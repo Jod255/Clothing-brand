@@ -34,7 +34,7 @@ const SCATTER = [
   { y: -0.03, r: -2 },
 ];
 
-// Scroll progress (0–1 through the section) at which each stage happens.
+// Scroll progress (0 to 1 through the section) at which each stage happens.
 const SORTED_AT = 0.38;
 
 function Letter({ char, index, progress }: { char: string; index: number; progress: MotionValue<number> }) {
@@ -55,7 +55,7 @@ function Letter({ char, index, progress }: { char: string; index: number; progre
  * Stage 1: the scattered letters sort into line and a rule draws beneath them.
  * Stage 2: the wordmark settles smaller and higher while the tagline and calls to action come in.
  */
-export function ScrollHero({ drop }: { drop: Drop | null }) {
+export function ScrollHero({ drop, saleText }: { drop: Drop | null; saleText: string | null }) {
   const ref = useRef<HTMLElement>(null);
   const setPrivateAccessOpen = useUI((s) => s.setPrivateAccessOpen);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
@@ -74,16 +74,21 @@ export function ScrollHero({ drop }: { drop: Drop | null }) {
   return (
     <section ref={ref} aria-label="Introduction" className="relative h-[240svh] motion-reduce:h-auto">
       <div className="sticky top-16 flex h-[calc(100svh-4rem)] min-h-[520px] flex-col overflow-hidden">
-        <div className="relative z-10 flex items-start justify-between px-4 pt-5 font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-stone sm:px-6 sm:text-[11px]">
-          <span lang="ja">整理 · 整頓</span>
-          {drop && (
-            <span className="text-right">
-              {drop.name}
-              <br />
-              <span className="font-normal normal-case tracking-normal">{formatDropDateTime(drop.startsAt)}</span>
-            </span>
-          )}
-        </div>
+        {saleText && (
+          <Link
+            href="/shop"
+            className="relative z-10 block bg-moss px-4 py-3 text-center font-display text-sm font-extrabold uppercase tracking-[0.18em] text-white sm:text-lg"
+          >
+            {saleText}
+          </Link>
+        )}
+        {drop && (
+          <p className="relative z-10 px-4 pt-5 text-right font-display text-[10px] font-semibold uppercase tracking-[0.18em] text-stone sm:px-6 sm:text-[11px]">
+            {drop.name}
+            <br />
+            <span className="font-normal normal-case tracking-normal">{formatDropDateTime(drop.startsAt)}</span>
+          </p>
+        )}
 
         <div className="flex flex-1 items-center justify-center px-4">
           <motion.div
@@ -93,7 +98,7 @@ export function ScrollHero({ drop }: { drop: Drop | null }) {
             <motion.h1
               aria-label={SITE.name}
               style={{ letterSpacing: wordSpacing }}
-              className="select-none text-center font-display text-[clamp(3.5rem,19vw,15rem)] font-extrabold uppercase leading-[0.86] text-charcoal"
+              className="select-none text-center font-display text-[clamp(3.75rem,14vw,11rem)] font-extrabold uppercase leading-[0.86] text-charcoal"
             >
               {LINES.map((line, lineIndex) => (
                 <span key={line} aria-hidden className="block whitespace-nowrap">
@@ -119,11 +124,14 @@ export function ScrollHero({ drop }: { drop: Drop | null }) {
         <div className="relative z-10 grid gap-6 px-4 pb-8 sm:px-6 md:grid-cols-2 md:items-end">
           <motion.p
             style={{ opacity: taglineOpacity, y: taglineY }}
-            className={`font-display text-3xl font-extrabold uppercase leading-[0.95] sm:text-5xl ${STATIC_OPACITY} ${STATIC_TRANSFORM}`}
+            className={`font-display font-extrabold ${STATIC_OPACITY} ${STATIC_TRANSFORM}`}
           >
-            Quiet design.
-            <br />
-            Heavyweight form.
+            <span lang="ja" className="block text-4xl leading-none sm:text-6xl">
+              整理 ・ 整頓
+            </span>
+            <span className="mt-3 block text-base uppercase tracking-[0.06em] text-stone sm:text-xl">
+              To sort and set in order
+            </span>
           </motion.p>
           <motion.div
             style={{ opacity: ctaOpacity, y: ctaY }}
@@ -133,7 +141,7 @@ export function ScrollHero({ drop }: { drop: Drop | null }) {
               Explore collection
             </Link>
             <button type="button" onClick={() => setPrivateAccessOpen(true)} className={buttonClass("outline")}>
-              Get private access
+              Join S&amp;S Club
             </button>
           </motion.div>
         </div>

@@ -4,6 +4,8 @@ export function formatPrice(pence: number, currency: string = CURRENCY) {
   return new Intl.NumberFormat(LOCALE, {
     style: "currency",
     currency: currency.toUpperCase(),
+    // £60, not £60.00. Prices with pence keep them.
+    trailingZeroDisplay: "stripIfInteger",
   }).format(pence / 100);
 }
 
@@ -42,4 +44,11 @@ export function getTimeParts(ms: number) {
     minutes: Math.floor((total % 3600) / 60),
     seconds: total % 60,
   };
+}
+
+/** The dispatch line shown wherever a pre-order can be bought, including on the Stripe checkout page. */
+export function formatDispatch(estimate: string | null) {
+  return estimate
+    ? `Pre-order: estimated dispatch ${estimate}.`
+    : "Pre-order: we'll email you the dispatch date as soon as it's confirmed.";
 }

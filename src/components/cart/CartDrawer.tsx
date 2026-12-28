@@ -50,12 +50,12 @@ export function CartDrawer() {
   return (
     <dialog
       ref={ref}
-      aria-label="Your bag"
+      aria-label="Your basket"
       className="ml-auto mr-0 mt-0 h-dvh max-h-none w-full max-w-md bg-cream p-0 text-charcoal backdrop:bg-charcoal/40"
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between border-b border-line px-6 py-5">
-          <h2 className="font-display text-sm font-bold uppercase tracking-[0.14em]">Your bag</h2>
+          <h2 className="font-display text-sm font-bold uppercase tracking-[0.14em]">Your basket</h2>
           <button
             type="button"
             onClick={close}
@@ -67,7 +67,7 @@ export function CartDrawer() {
 
         {items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 text-center">
-            <p className="text-sm text-stone">Your bag is empty.</p>
+            <p className="text-sm text-stone">Your basket is empty.</p>
             <Link href="/shop" onClick={close} className={buttonClass("outline")}>
               Explore collection
             </Link>
@@ -104,6 +104,7 @@ export function CartDrawer() {
                     <p className="mt-1 text-xs text-stone">
                       {item.colour} · {item.size}
                     </p>
+                    {item.preorder && <p className="mt-1 text-xs text-stone">Pre-order</p>}
                     <div className="mt-auto flex items-center justify-between pt-3">
                       <div className="flex items-center border border-line">
                         <button

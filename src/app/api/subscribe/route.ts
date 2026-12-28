@@ -9,7 +9,7 @@ const Body = z.object({
 });
 
 /**
- * Private Access sign-up. Stores the email and returns the shared first-order discount code,
+ * S&S Club sign-up. Stores the email and returns the shared first-order discount code,
  * which must exist as a Stripe promotion code (customers enter it at checkout).
  */
 export async function POST(request: Request) {

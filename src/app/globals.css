@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Palette from the brand deck ("01 — Warm Luxury"). */
+/* Palette from the brand deck ("01: Warm Luxury"). */
 @theme {
   --color-cream: #eae6df;
   --color-cream-deep: #dfd9cf;

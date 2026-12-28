@@ -1,21 +1,21 @@
 -- Starter catalogue: Drop 001 is a single hoodie. Mirrors src/lib/catalog/seed.ts.
--- Price, weight and specs are placeholders.
+-- The fabric description is still to come.
 
 insert into drops (slug, name, description, starts_at) values
-  ('drop-001', 'Drop 001 — First Form',
-   'One piece to start: the Heavyweight Hoodie in charcoal. Undecorated, built to be worn often.',
+  ('drop-001', 'Drop 001: Founders Collection',
+   'One piece to start: the BLCK ORIGIN Hoodie in washed charcoal grey.',
    '2026-12-04 19:00:00+00');
 
-insert into products (slug, name, colour, category, silhouette, price_pence, description,
+insert into products (slug, name, colour, category, silhouette, price_pence, full_price_pence, preorder, dispatch_estimate, description,
                       gsm, fabric, fit, care, status, drop_id, featured, sort_order)
 values (
-  'heavyweight-hoodie-charcoal', 'Heavyweight Hoodie', 'Charcoal', 'hoodies', 'hoodie', 9000,
-  'A plain hoodie made heavy. Double-layer hood, ribbed cuffs and hem, no branding on the front.',
-  450,
-  '100% cotton loopback fleece, brushed inside. Garment dyed.',
-  'Boxy with a dropped shoulder. Take your usual size, or size down for a closer fit.',
+  'blck-origin-hoodie', 'BLCK ORIGIN Hoodie', 'Washed Charcoal Grey', 'hoodies', 'hoodie', 5000, 7000, true, 'early February 2027',
+  'The first piece from the Founders Collection. An oversized hoodie with dropped shoulders, a double-layer hood, and ribbed cuffs and hem, finished in washed charcoal grey.',
+  425,
+  '',
+  'Oversized, with dropped shoulders and a relaxed structure. Take your usual size, or size down for a closer fit.',
   'Wash cold, inside out. Dry flat. Do not tumble dry.',
-  'coming_soon',
+  'live',
   (select id from drops where slug = 'drop-001'),
   true,
   1
@@ -26,4 +26,4 @@ select p.id, sz.size, upper(p.slug) || '-' || sz.size, sz.stock, sz.sort_order
 from products p
 cross join (values ('S', 20, 1), ('M', 40, 2), ('L', 40, 3), ('XL', 25, 4), ('XXL', 12, 5))
   as sz(size, stock, sort_order)
-where p.slug = 'heavyweight-hoodie-charcoal';
+where p.slug = 'blck-origin-hoodie';

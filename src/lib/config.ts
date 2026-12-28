@@ -6,25 +6,27 @@ export const SITE = {
   name: BRAND_NAME,
   tagline: "Quiet design. Heavyweight form.",
   description:
-    `${BRAND_NAME} makes heavyweight essentials with nothing extra. The first collection is coming soon.`,
-  // TODO: replace with the brand's real inbox and social handles.
-  contactEmail: "hello@example.com",
+    `${BRAND_NAME} is a UK clothing label making oversized, heavyweight hoodies, guided by the Japanese principles of sorting and setting in order. The Founders Collection is open for pre-order.`,
+  contactEmail: "hello@seiriandseiton.co.uk",
   socials: [
-    { label: "Instagram", href: "https://www.instagram.com/" },
-    { label: "TikTok", href: "https://www.tiktok.com/" },
+    { label: "Instagram", handle: "@seiriandseiton_", href: "https://www.instagram.com/seiriandseiton_/" },
+    { label: "TikTok", handle: "@SeiriandSeiton", href: "https://www.tiktok.com/@seiriandseiton" },
   ],
 } as const;
+
+// Banner across the top of the home page. It hides itself after endsAt.
+export const SALE_BANNER = { text: "January sale on now", endsAt: "2027-02-01T00:00:00Z" };
 
 export const CURRENCY = "gbp";
 export const LOCALE = "en-GB";
 export const TIME_ZONE = "Europe/London";
 
-// TODO: confirm shipping prices and destinations before launch.
+// UK only for now.
 export const SHIPPING = {
   countries: ["GB"] as const,
   standardPence: 495,
-  freeOverPence: 15000,
-  label: "UK Standard (2–4 working days)",
+  freeOverPence: 6000,
+  label: "UK Standard (2 to 4 working days after dispatch)",
 };
 
 export const CATEGORIES: { slug: Category; label: string }[] = [

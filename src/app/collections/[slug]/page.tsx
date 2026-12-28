@@ -21,7 +21,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const category = findCategory((await params).slug);
   if (!category) return {};
-  return { title: category.label, description: `Heavyweight ${category.label.toLowerCase()} by ${SITE.name}.` };
+  return {
+    title: category.label,
+    description: `Oversized, heavyweight ${category.label.toLowerCase()} by ${SITE.name}, a UK label built on considered design.`,
+    alternates: { canonical: `/collections/${category.slug}` },
+  };
 }
 
 export default async function CollectionPage({ params }: Params) {

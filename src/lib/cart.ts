@@ -14,6 +14,8 @@ export interface CartItem {
   pricePence: number;
   image: string | null;
   silhouette: SilhouetteKind;
+  /** Optional because baskets saved before pre-orders existed don't have it. */
+  preorder?: boolean;
   quantity: number;
 }
 

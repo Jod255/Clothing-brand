@@ -12,6 +12,7 @@ const LINK = "block py-3 font-display text-2xl font-bold uppercase tracking-[0.0
 export function MobileMenu({ categories }: { categories: NavCategory[] }) {
   const open = useUI((s) => s.menuOpen);
   const setMenuOpen = useUI((s) => s.setMenuOpen);
+  const setSearchOpen = useUI((s) => s.setSearchOpen);
   const setPrivateAccessOpen = useUI((s) => s.setPrivateAccessOpen);
   const close = useCallback(() => setMenuOpen(false), [setMenuOpen]);
   const ref = useDialog(open, close);
@@ -35,6 +36,11 @@ export function MobileMenu({ categories }: { categories: NavCategory[] }) {
         </div>
         <nav aria-label="Mobile" className="mt-10">
           <ul>
+            <li className="border-b border-line">
+              <button type="button" onClick={() => setSearchOpen(true)} className={`${LINK} w-full text-left`}>
+                Search
+              </button>
+            </li>
             {primaryNav(categories).map((item) => (
               <li key={item.href} className="border-b border-line">
                 <Link href={item.href} onClick={close} className={LINK}>
@@ -44,7 +50,7 @@ export function MobileMenu({ categories }: { categories: NavCategory[] }) {
             ))}
             <li className="border-b border-line">
               <button type="button" onClick={() => setPrivateAccessOpen(true)} className={`${LINK} w-full text-left`}>
-                Private access
+                S&amp;S Club
               </button>
             </li>
             <li className="border-b border-line">
@@ -54,7 +60,6 @@ export function MobileMenu({ categories }: { categories: NavCategory[] }) {
             </li>
           </ul>
         </nav>
-        <p className="mt-auto text-xs text-stone">Prices in GBP £</p>
       </div>
     </dialog>
   );
