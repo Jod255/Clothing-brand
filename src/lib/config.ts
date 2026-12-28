@@ -9,7 +9,7 @@ export const SITE = {
     `${BRAND_NAME} is a UK clothing label making oversized, heavyweight hoodies, guided by the Japanese principles of sorting and setting in order. The Founders Collection is open for pre-order.`,
   contactEmail: "seiriandseiton@gmail.com",
   // Shown on the terms, privacy, returns and contact pages. UK law requires online shops to publish these.
-  legalName: "Jod Bahadur Sunny",
+  legalName: "Jod Bahader Sunny",
   address: "167-169 Great Portland Street, London, England, W1W 5PF",
   socials: [
     { label: "Instagram", handle: "@seiriandseiton_", href: "https://www.instagram.com/seiriandseiton_/" },

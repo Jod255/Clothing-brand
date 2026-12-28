@@ -1,10 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId } from "react";
 import { useUI } from "@/lib/ui";
-import { Silhouette } from "../product/Silhouette";
 import { buttonClass } from "../ui/button";
 import { useDialog } from "../ui/useDialog";
 import { DiscountCode } from "./DiscountCode";
@@ -63,8 +63,8 @@ export function PrivateAccessPopup() {
       className="m-auto w-[calc(100%-2rem)] max-w-3xl bg-white p-0 text-charcoal backdrop:bg-charcoal/50"
     >
       <div className="grid sm:grid-cols-2">
-        <div className="relative hidden aspect-[4/5] items-center justify-center bg-stone p-10 sm:flex">
-          <Silhouette kind="hoodie" className="h-full w-full text-charcoal" />
+        <div className="relative hidden aspect-[4/5] bg-cream-deep sm:block">
+          <Image src="/products/blck-origin-hoodie-front.webp" alt="" fill sizes="384px" className="object-cover" />
         </div>
 
         <div className="relative flex flex-col justify-center px-6 py-12 sm:px-10">

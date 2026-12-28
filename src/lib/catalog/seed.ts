@@ -39,7 +39,7 @@ export const SEED_PRODUCTS: Product[] = [
     fabric: "",
     fit: "Oversized, with dropped shoulders and a relaxed structure. Take your usual size, or size down for a closer fit.",
     care: "Wash cold, inside out. Dry flat. Do not tumble dry.",
-    images: [],
+    images: ["/products/blck-origin-hoodie-front.webp", "/products/blck-origin-hoodie-back.webp"],
     silhouette: "hoodie",
     status: "live",
     drop: SEED_DROP,

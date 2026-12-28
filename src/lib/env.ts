@@ -12,6 +12,11 @@ export const env = {
 export const isSupabaseConfigured = Boolean(env.supabaseUrl && env.supabasePublishableKey);
 export const isStripeConfigured = Boolean(env.stripeSecretKey);
 
+/** Turns a path in public/ into a full URL. Full URLs (e.g. Supabase Storage) pass through unchanged. */
+export function absoluteUrl(src: string, siteUrl = getSiteUrl()) {
+  return src.startsWith("/") ? `${siteUrl}${src}` : src;
+}
+
 export function getSiteUrl(requestUrl?: string) {
   if (env.siteUrl) return env.siteUrl.replace(/\/$/, "");
   if (requestUrl) return new URL(requestUrl).origin;

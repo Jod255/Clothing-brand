@@ -10,7 +10,7 @@ import { StockBadge } from "@/components/product/StockBadge";
 import { AccordionItem } from "@/components/ui/AccordionItem";
 import { getProduct, getProducts } from "@/lib/catalog";
 import { categoryLabel, CURRENCY, SHIPPING, SITE } from "@/lib/config";
-import { getSiteUrl } from "@/lib/env";
+import { absoluteUrl, getSiteUrl } from "@/lib/env";
 import { formatPrice } from "@/lib/format";
 import { getAvailability } from "@/lib/stock";
 
@@ -75,7 +75,7 @@ export default async function ProductPage({ params }: Params) {
           color: product.colour,
           brand: { "@type": "Brand", name: SITE.name },
           url,
-          ...(product.images.length > 0 && { image: product.images }),
+          ...(product.images.length > 0 && { image: product.images.map((src) => absoluteUrl(src)) }),
           // No offer until it can be bought.
           ...(!comingSoon && {
             offers: {
@@ -107,6 +107,7 @@ export default async function ProductPage({ params }: Params) {
                 label={comingSoon ? "COMING SOON" : undefined}
                 sizes="(min-width: 1024px) 58vw, 100vw"
                 priority={i === 0}
+                alt={i > 0 ? `${product.name} in ${product.colour}, view ${i + 1}` : undefined}
               />
             </div>
           ))}

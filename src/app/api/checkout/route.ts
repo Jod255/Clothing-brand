@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getVariantLines } from "@/lib/catalog";
 import { CURRENCY, MAX_CART_QUANTITY, SHIPPING } from "@/lib/config";
-import { getSiteUrl } from "@/lib/env";
+import { absoluteUrl, getSiteUrl } from "@/lib/env";
 import { formatDispatch } from "@/lib/format";
 import { isPurchasable } from "@/lib/stock";
 import { getStripe } from "@/lib/stripe";
@@ -79,7 +79,10 @@ export async function POST(request: Request) {
             description: [`Size ${variant.size}.`, product.preorder && formatDispatch(product.dispatchEstimate)]
               .filter(Boolean)
               .join(" "),
-            images: product.images.filter((src) => src.startsWith("https://")).slice(0, 1),
+            images: product.images
+              .map((src) => absoluteUrl(src, siteUrl))
+              .filter((src) => src.startsWith("https://"))
+              .slice(0, 1),
             // Read back by the webhook to update stock and record the order.
             metadata: { variant_id: variant.id, product_name: product.name, size: variant.size },
           },

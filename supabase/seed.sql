@@ -7,7 +7,7 @@ insert into drops (slug, name, description, starts_at) values
    '2026-12-04 19:00:00+00');
 
 insert into products (slug, name, colour, category, silhouette, price_pence, full_price_pence, preorder, dispatch_estimate, description,
-                      gsm, fabric, fit, care, status, drop_id, featured, sort_order)
+                      gsm, fabric, fit, care, images, status, drop_id, featured, sort_order)
 values (
   'blck-origin-hoodie', 'BLCK ORIGIN Hoodie', 'Washed Charcoal Grey', 'hoodies', 'hoodie', 5000, 7000, true, 'early February 2027',
   'The first piece from the Founders Collection. An oversized hoodie with dropped shoulders, a double-layer hood, and ribbed cuffs and hem, finished in washed charcoal grey.',
@@ -15,6 +15,7 @@ values (
   '',
   'Oversized, with dropped shoulders and a relaxed structure. Take your usual size, or size down for a closer fit.',
   'Wash cold, inside out. Dry flat. Do not tumble dry.',
+  array['/products/blck-origin-hoodie-front.webp', '/products/blck-origin-hoodie-back.webp'],
   'live',
   (select id from drops where slug = 'drop-001'),
   true,

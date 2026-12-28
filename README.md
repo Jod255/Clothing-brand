@@ -4,7 +4,7 @@ Online store for SEIRI & SEITON ("Quiet design. Heavyweight form."). Built with 
 
 Live site: https://seiriandseiton.co.uk
 
-The store sells a single piece, the BLCK ORIGIN Hoodie in washed charcoal grey, on **paid pre-order** at £50 (£70 at full release). It shows as a black silhouette until photos are added. Menus only link to categories that have products, so new categories appear on their own as products are added.
+The store sells a single piece, the BLCK ORIGIN Hoodie in washed charcoal grey, on **paid pre-order** at £50 (£70 at full release). Menus only link to categories that have products, so new categories appear on their own as products are added.
 
 ## Run it locally
 
@@ -43,7 +43,7 @@ No keys are needed to see the site. Without Supabase it uses the sample products
 - **Timed drop:** create a row in `drops` with `starts_at`, then set the product's `drop_id`. A product stays locked until that time even if it's `live`, and unlocks on its own when the countdown ends.
 - **Stock:** edit `stock` on each row in `variants` (one row per size). Sales lower it automatically.
 - **Restocked badge:** set `restocked_at` to now. The badge shows for 14 days.
-- **Photos:** upload to Supabase Storage (public bucket) and put the URLs in `images`. With no images, the silhouette is shown.
+- **Photos:** upload to Supabase Storage (public bucket) and put the URLs in `images`. Files in `public/` also work, written as `/products/name.webp`. Use 4:5 portrait images. With no images, the silhouette is shown.
 - **Hide a product:** set `status` to `archived`.
 
 ## Setup on the brand's accounts
